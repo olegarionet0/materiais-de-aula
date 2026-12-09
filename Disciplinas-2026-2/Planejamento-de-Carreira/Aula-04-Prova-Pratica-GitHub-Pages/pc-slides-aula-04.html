@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Prova Prática: Publicando Página HTML no GitHub Pages — Planejamento de Carreira | EEEP-AFS</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reset.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/theme/night.css">
+  <style>
+    .reveal, .reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif !important;
+      text-transform: none !important;
+      letter-spacing: normal !important;
+      font-weight: 700 !important;
+    }
+    .reveal { font-size: 2.0rem; }
+    .reveal h1 { font-size: 2.75rem; color: #f4a261; margin-bottom: 0.45em; }
+    .reveal h2 { font-size: 2.2rem; color: #e9c46a; margin-bottom: 0.45em; }
+    .reveal h3 { font-size: 1.45rem; color: #90e0ef; margin-bottom: 0.3em; }
+    .reveal p, .reveal li { line-height: 1.48; margin-bottom: 0.35em; font-weight: 400 !important; }
+    .tag-disciplina { font-size: 1.15rem; color: #90e0ef; opacity: 0.88; }
+    .destaque { color: #f4a261; font-weight: 700 !important; }
+    .verde { color: #2a9d8f; font-weight: 700 !important; }
+    .azul { color: #90e0ef; font-weight: 700 !important; }
+    .vermelho { color: #e76f51; font-weight: 700 !important; }
+    section.capa { text-align: center; }
+    .grid-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1em; text-align: left; }
+    .grid-3col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.9em; text-align: left; }
+    .card { background: rgba(255,255,255,0.07); border-radius: 12px; padding: 0.85em 1.05em; border-left: 5px solid #2a9d8f; }
+    .card-warn { background: rgba(231,111,81,0.14); border-radius: 12px; padding: 0.85em 1.05em; border-left: 5px solid #e76f51; text-align: left; }
+    .pts-badge { display: inline-block; background: #264653; color: #e9c46a; padding: 3px 12px; border-radius: 999px; font-size: 0.8em; font-weight: 700 !important; margin-bottom: 0.35em; border: 1px solid rgba(233,196,106,0.4); }
+    .reveal pre { font-size: 0.72em; width: 100%; padding: 0.8em 1em; border-radius: 10px; background: #16202a; border: 1px solid #2d3e50; box-sizing: border-box; }
+    table { font-size: 0.76em; margin: 0 auto; border-collapse: collapse; width: 100%; }
+    th { background: #264653; color: #e9c46a; padding: 10px 14px; text-align: left; }
+    td { padding: 9px 14px; border-bottom: 1px solid #444; text-align: left; }
+    ul, ol { text-align: left; }
+  </style>
+</head>
+<body>
+<div class="reveal">
+  <div class="slides">
+
+    <!-- SLIDE 1: CAPA -->
+    <section class="capa">
+      <p class="tag-disciplina">🏫 EEEP Adolfo Ferreira de Sousa · 1º Ano Informática</p>
+      <h1>🌐 Prova Prática: Minha Página no Ar com GitHub Pages</h1>
+      <p>Avaliação Bimestral — Planejamento de Carreira (`10,0 pts`)</p>
+      <p style="font-size: 0.85em; opacity: 0.8;">Prof. Olegário Neto · Dezembro/2026</p>
+      <aside class="notes">
+        <h3>Conteúdo de Apoio para Explicação:</h3>
+        <p><strong>Teoria/Explicação:</strong> Apresentar a proposta da Avaliação Bimestral de Planejamento de Carreira. Os alunos já aprenderam HTML/CSS em outra disciplina técnica e já criaram currículo e plano de carreira em PC. Agora vão conectar os dois mundos: publicar seu primeiro trabalho técnico em um servidor real na internet usando o GitHub Pages, transformando um arquivo de computador em um link público de portfólio.</p>
+        <p><strong>Dinâmica de Sala:</strong> Pedir para todos já localizarem no computador (ou baixarem do Drive/Classroom) a pasta da página HTML que construíram na outra disciplina enquanto fazemos a demonstração rápida de 15 minutos.</p>
+      </aside>
+    </section>
+
+    <!-- SLIDE 2: O GANCHO -->
+    <section>
+      <h2>🤔 Arquivo no PC vs. Site Publicado na Web</h2>
+      <div class="grid-2col">
+        <div class="card-warn">
+          <h3 style="color:#e76f51;">❌ No Computador do Lab</h3>
+          <pre><code>💻 C:\Users\aluno\Desktop\site.html</code></pre>
+          <p style="font-size:0.88em;">Só abre <strong>nesta máquina</strong>. Se você mandar esse caminho no currículo, nenhum recrutador consegue abrir!</p>
+        </div>
+        <div class="card">
+          <h3 style="color:#2a9d8f;">✅ Publicado no GitHub Pages</h3>
+          <pre><code>🌍 https://seu-nome.github.io/meu-site/</code></pre>
+          <p style="font-size:0.88em;">Hospedado na nuvem gratuitamente. Abre em <strong>qualquer celular ou empresa</strong> do mundo!</p>
+        </div>
+      </div>
+      <aside class="notes">
+        <h3>Conteúdo de Apoio para Explicação:</h3>
+        <p><strong>Teoria/Explicação:</strong> Diferenciar claramente um caminho local do sistema operacional (`file:///C:/...`) de uma URL pública servida via HTTPS (`https://usuario.github.io/...`). Mostrar que o GitHub oferece gratuitamente o serviço GitHub Pages justamente para que desenvolvedores publiquem sites estáticos (HTML, CSS e JS) e demonstrem seus projetos funcionando sem pagar hospedagem.</p>
+        <p><strong>Dinâmica de Sala:</strong> Perguntar: "Se vocês mandarem o link do `.github.io` no grupo da família no WhatsApp agora pelo celular, ele abre?" Sim — é um site real na internet.</p>
+      </aside>
+    </section>
+
+    <!-- SLIDE 3: PONTUAÇÃO E REGRAS -->
+    <section>
+      <h2>🎯 Como Valem os Seus 10,0 Pontos?</h2>
+      <div class="grid-3col">
+        <div class="card" style="border-left-color: #90e0ef;">
+          <span class="pts-badge">2,0 pontos</span>
+          <h3>1️⃣ Conta GitHub</h3>
+          <p style="font-size:0.84em;">Criar (ou acessar) sua conta pessoal no GitHub com e-mail confirmado.</p>
+        </div>
+        <div class="card" style="border-left-color: #f4a261;">
+          <span class="pts-badge">4,0 pontos</span>
+          <h3>2️⃣ Repositório</h3>
+          <p style="font-size:0.84em;">Criar repositório <strong>Public</strong> e subir sua página HTML (<code>index.html</code> + CSS/imagens).</p>
+        </div>
+        <div class="card">
+          <span class="pts-badge">4,0 pontos</span>
+          <h3>3️⃣ GitHub Pages</h3>
+          <p style="font-size:0.84em;">Ativar o Pages na branch <code>main</code> e entregar o link <code>.github.io</code> abrindo o site!</p>
+        </div>
+      </div>
+      <p style="margin-top:0.65em; font-size:0.84em; background:rgba(255,255,255,0.06); padding:0.45em 0.8em; border-radius:8px;">
+        👥 <strong>Fez o HTML em dupla?</strong> Cada aluno cria <strong>sua própria conta</strong> e publica no <strong>seu próprio link</strong>! &nbsp;|&nbsp; 💻 <strong>2 alunos no mesmo PC?</strong> O 2º usa <strong>Janela Anônima (<code>Ctrl+Shift+N</code>)</strong>.
+      </p>
+      <aside class="notes">
+        <h3>Conteúdo de Apoio para Explicação:</h3>
+        <p><strong>Teoria/Explicação:</strong> Deixar a regra cristalina: a avaliação é enxuta, direta e objetiva (2 + 4 + 4 = 10,0). Mesmo que a página HTML tenha nascido de uma atividade em dupla na outra disciplina, a publicação no GitHub é individual porque a conta fará parte do currículo de cada estudante até o 3º ano.</p>
+        <p><strong>Dinâmica de Sala:</strong> Reforçar o cuidado nas bancadas divididas: sempre olhar o avatar no canto superior direito ou abrir `Ctrl + Shift + N` para não subir o repositório dentro da conta do colega.</p>
+      </aside>
+    </section>
+
+    <!-- SLIDE 4: REGRA DE OURO DO INDEX.HTML -->
+    <section>
+      <h2>⚠️ Regra de Ouro Antes do Upload: <code>index.html</code></h2>
+      <p style="font-size:0.9em;">O servidor do GitHub Pages procura automaticamente um arquivo chamado <span class="verde"><code>index.html</code></span> (tudo minúsculo) na raiz do repositório:</p>
+      <div class="grid-2col">
+        <div class="card">
+          <h3>✅ Estrutura Correta (Abre direto!)</h3>
+          <pre><code>📦 meu-primeiro-site/
+ ├── 📄 README.md
+ ├── 🌐 index.html      &lt;-- na raiz!
+ ├── 🎨 style.css
+ └── 🖼️ img/</code></pre>
+        </div>
+        <div class="card-warn">
+          <h3 style="color:#e76f51;">❌ Erros que dão Tela 404</h3>
+          <pre><code>📦 meu-primeiro-site/
+ ├── ❌ trabalho.html   (nome errado)
+ ├── ❌ Index.html      (I maiúsculo)
+ └── ❌ PastaSite/index.html (subpasta)</code></pre>
+        </div>
+      </div>
+      <aside class="notes">
+        <h3>Conteúdo de Apoio para Explicação:</h3>
+        <p><strong>Teoria/Explicação:</strong> 90% dos erros de alunos iniciantes no GitHub Pages acontecem por dois motivos: (1) o arquivo se chama `pagina.html` ou `Index.html` (servidores Linux diferenciam maiúsculas de minúsculas!) ou (2) o aluno arrasta a pasta fechada inteira (`TrabalhoWeb/index.html`) em vez de arrastar os arquivos que estão dentro dela. Mostrar no Explorer como renomear para `index.html` antes de subir.</p>
+        <p><strong>Dinâmica de Sala:</strong> Pedir para todos conferirem o nome do arquivo HTML na máquina agora mesmo: "Olhem para a pasta de vocês: o arquivo principal já está escrito `index` em letras minúsculas?"</p>
+      </aside>
+    </section>
+
+    <!-- SLIDE 5: ETAPA 1 — CONTA -->
+    <section>
+      <h2>1️⃣ Etapa 1: Conta no GitHub <span class="azul">(2,0 pts)</span></h2>
+      <ul>
+        <li>📧 Deixe seu <strong>Gmail aberto</strong> em outra aba (para pegar o código de 8 dígitos).</li>
+        <li>🌐 Acesse <strong><code>github.com</code></strong> → clique em <strong>Sign up</strong> <em>(ou <strong>Sign in</strong> se já criou na aula passada!)</em>.</li>
+        <li>🏷️ Escolha um <strong>Username profissional</strong> (ele vai aparecer no link do seu site!):
+          <ul>
+            <li>✅ <code>ana-kezia</code> · <code>caiolucas-dev</code> · <code>pedrofelipe-ti</code></li>
+            <li>❌ Evite apelidos de jogos difíceis de soletrar.</li>
+          </ul>
+        </li>
+        <li>🔑 <strong>Anote seu e-mail e senha</strong> no caderno para não perder acesso!</li>
+      </ul>
+      <aside class="notes">
+        <h3>Conteúdo de Apoio para Explicação:</h3>
+        <p><strong>Teoria/Explicação:</strong> Cerca de 14 alunos da turma já criaram conta na Aula 03 — esses alunos já garantiram essa etapa fazendo apenas `Sign in`. Para quem vai criar hoje, alertar que sem digitar o código numérico enviado ao e-mail a conta fica restrita e não libera publicação pública no GitHub Pages.</p>
+        <p><strong>Dinâmica de Sala:</strong> Se o IP da escola sofrer bloqueio temporário de múltiplos cadastros simultâneos no GitHub, orientar quem travar no cadastro a criar a conta rapidinho pelo 4G do celular e depois apenas logar (`Sign in`) no computador da bancada.</p>
+      </aside>
+    </section>
+
+    <!-- SLIDE 6: ETAPA 2 — REPOSITÓRIO E UPLOAD -->
+    <section>
+      <h2>2️⃣ Etapa 2: Repositório Público + Upload <span class="destaque">(4,0 pts)</span></h2>
+      <ol style="font-size:0.9em;">
+        <li>Clique no botão <strong><code>+</code></strong> (topo direito) → <strong>New repository</strong>.</li>
+        <li><strong>Repository name:</strong> nome sem espaços nem acentos (ex.: <code>meu-primeiro-site</code>).</li>
+        <li>Marque <span class="verde"><strong><code>Public</code></strong></span> (obrigatório!) e marque <strong><code>☑️ Add a README file</code></strong> → <strong>Create repository</strong>.</li>
+        <li>Clique em <strong><code>Add file</code> → <code>Upload files</code></strong>.</li>
+        <li>Arraste o <strong><code>index.html</code></strong> (e seus arquivos <code>.css</code> / imagens) direto para a tela.</li>
+        <li>Escreva no commit: <code>Publica arquivos da minha pagina HTML</code> e clique em <span class="verde"><strong>Commit changes</strong></span>.</li>
+      </ol>
+      <aside class="notes">
+        <h3>Conteúdo de Apoio para Explicação:</h3>
+        <p><strong>Teoria/Explicação:</strong> Demonstrar ao vivo no projetor a criação do repositório e o arraste dos arquivos. Destacar dois cliques obrigatórios: (1) deixar como `Public`, pois contas gratuitas não publicam Pages em repositórios privados; (2) rolar até o final da tela de upload e clicar no botão verde `Commit changes` (muitos alunos arrastam o arquivo e saem da tela sem confirmar o commit!).</p>
+        <p><strong>Dinâmica de Sala:</strong> Mostrar na tela inicial do repositório como confirmar que deu certo: o arquivo `index.html` precisa aparecer visível logo abaixo do `README.md`.</p>
+      </aside>
+    </section>
+
+    <!-- SLIDE 7: ETAPA 3 — GITHUB PAGES -->
+    <section>
+      <h2>3️⃣ Etapa 3: Ativando o GitHub Pages <span class="verde">(4,0 pts)</span></h2>
+      <pre><code>⚙️ Settings (aba do repositório)  ──▶  📄 Pages (menu esquerdo)
+   └── Build and deployment ──▶ Branch: [ main ▼ ]  [ / (root) ▼ ]  ──▶  💾 Save</code></pre>
+      <ul style="font-size:0.9em;">
+        <li>⏳ <strong>Aguarde 1 a 2 minutos</strong> (o GitHub está montando seu servidor web).</li>
+        <li>🔄 Aperte <strong><code>F5</code></strong> na mesma tela de <em>Settings → Pages</em> até aparecer o banner no topo:</li>
+      </ul>
+      <div class="card" style="text-align:center; margin-top:0.4em; padding:0.55em;">
+        🌐 <strong>Your site is live at</strong> <code style="color:#e9c46a;">https://seu-usuario.github.io/meu-primeiro-site/</code> &nbsp;👉 <strong>[Visit site]</strong>
+      </div>
+      <aside class="notes">
+        <h3>Conteúdo de Apoio para Explicação:</h3>
+        <p><strong>Teoria/Explicação:</strong> Atenção para o local do botão `Settings`: é a engrenagem na barra superior do repositório (ao lado de `Insights`), e não as configurações gerais do perfil do usuário. Depois de trocar `None` para `main` e clicar em `Save`, explicar o conceito real de *deploy/build*: uma máquina virtual do GitHub pega os arquivos e publica nos servidores CDN, o que leva de 60 a 90 segundos.</p>
+        <p><strong>Dinâmica de Sala:</strong> Fazer a contagem ao vivo no projetor, dar `F5` após 1 minuto e clicar em `Visit site` para a turma ver a página HTML abrindo com endereço HTTPS real.</p>
+      </aside>
+    </section>
+
+    <!-- SLIDE 8: PAINEL FIXO DURANTE A PROVA -->
+    <section>
+      <h2>📤 Resumo da Prova &amp; Entrega dos 2 Links</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Etapa</th>
+            <th>O que fazer</th>
+            <th>Pontos</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Conta GitHub</strong></td>
+            <td>Criar conta em <code>github.com</code> (confirmar código no Gmail) ou fazer <em>Sign in</em></td>
+            <td><strong>2,0 pts</strong></td>
+          </tr>
+          <tr>
+            <td><strong>2. Repositório</strong></td>
+            <td>Novo repo <strong>Public</strong> → <code>Add file &gt; Upload files</code> (<strong><code>index.html</code></strong> na raiz!) → <em>Commit</em></td>
+            <td><strong>4,0 pts</strong></td>
+          </tr>
+          <tr>
+            <td><strong>3. GitHub Pages</strong></td>
+            <td><code>Settings &gt; Pages</code> → Branch <strong><code>main</code></strong> / <code>(root)</code> → <strong>Save</strong> → aguardar 1–2 min (<code>F5</code>)</td>
+            <td><strong>4,0 pts</strong></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="grid-2col" style="margin-top:0.65em; font-size:0.82em;">
+        <div class="card" style="border-left-color:#90e0ef; padding:0.65em 0.9em;">
+          <strong>Link 1 — Repositório (Código):</strong><br>
+          <code>https://github.com/usuario/meu-site</code>
+        </div>
+        <div class="card" style="padding:0.65em 0.9em;">
+          <strong>Link 2 — Site no Ar (GitHub Pages):</strong><br>
+          <code>https://usuario.github.io/meu-site/</code>
+        </div>
+      </div>
+      <p style="margin-top:0.55em; font-size:0.92em; background: rgba(42,157,143,0.22); padding: 0.38em 0.8em; border-radius: 8px; border: 1px solid #2a9d8f; text-align:center;">
+        🚀 <strong>Entregue seus 2 links no servidor da sala:</strong> <code style="color:#e9c46a; font-size:1.08em;">http://[IP-DO-QUADRO]:8000</code>
+      </p>
+      <aside class="notes">
+        <h3>Conteúdo de Apoio para Explicação:</h3>
+        <p><strong>Teoria/Explicação:</strong> Deixar este Slide 8 fixo no projetor durante toda a execução prática da prova (60 minutos). Ele funciona como mapa visual de consulta rápida das 3 etapas e evita que os alunos invertam o link do repositório (`github.com/...`) com o link do site publicado (`usuario.github.io/...`) na hora de preencher o formulário `:8000`.</p>
+        <p><strong>Dinâmica de Sala:</strong> Anotar na lousa o IP exibido pelo `iniciar_servidor.bat` (ex.: `http://20.20.7.53:8000`) e acompanhar as entregas chegando ao vivo em `http://localhost:8000/painel`.</p>
+      </aside>
+    </section>
+
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.js"></script>
+<script>
+  Reveal.initialize({
+    hash: true,
+    slideNumber: 'c/t',
+    margin: 0.12,
+    width: 1240,
+    height: 800
+  });
+</script>
+</body>
+</html>

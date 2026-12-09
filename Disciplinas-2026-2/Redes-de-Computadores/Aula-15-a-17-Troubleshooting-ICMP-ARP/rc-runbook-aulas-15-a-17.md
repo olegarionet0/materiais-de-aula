@@ -14,7 +14,7 @@ tags:
   - netstat
 data: 2026-11-03
 ---
-
+ipconfig
 # 🚀 Laboratório Integrado de Redes: Da Aplicação ao Roteamento e Diagnóstico
 
 > [!IMPORTANT] **Missão Integrada do Técnico em Redes**

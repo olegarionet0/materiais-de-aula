@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Do Plano de Carreira ao Portfólio no GitHub — Planejamento de Carreira | EEEP-AFS</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reset.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/theme/night.css">
+  <style>
+    .reveal, .reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif !important;
+      text-transform: none !important;
+      letter-spacing: normal !important;
+      font-weight: 700 !important;
+    }
+    .reveal { font-size: 2.0rem; }
+    .reveal h1 { font-size: 2.8rem; color: #f4a261; margin-bottom: 0.5em; }
+    .reveal h2 { font-size: 2.25rem; color: #e9c46a; margin-bottom: 0.5em; }
+    .reveal h3 { font-size: 1.55rem; color: #90e0ef; margin-bottom: 0.35em; }
+    .reveal p, .reveal li { line-height: 1.5; margin-bottom: 0.38em; font-weight: 400 !important; }
+    .tag-disciplina { font-size: 1.15rem; color: #90e0ef; opacity: 0.85; }
+    .destaque { color: #f4a261; font-weight: 700 !important; }
+    .verde { color: #2a9d8f; font-weight: 700 !important; }
+    .azul { color: #90e0ef; font-weight: 700 !important; }
+    .vermelho { color: #e76f51; font-weight: 700 !important; }
+    section.capa { text-align: center; }
+    .grid-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2em; text-align: left; }
+    .card { background: rgba(255,255,255,0.07); border-radius: 12px; padding: 0.9em 1.1em; border-left: 5px solid #2a9d8f; }
+    .card-warn { background: rgba(231,111,81,0.14); border-radius: 12px; padding: 0.9em 1.1em; border-left: 5px solid #e76f51; text-align: left; }
+    .reveal pre { font-size: 0.72em; width: 100%; padding: 0.8em; border-radius: 10px; background: #1a242f; }
+    table { font-size: 0.78em; margin: 0 auto; border-collapse: collapse; width: 100%; }
+    th { background: #264653; color: #e9c46a; padding: 10px 14px; text-align: left; }
+    td { padding: 9px 14px; border-bottom: 1px solid #444; text-align: left; }
+    ul, ol { text-align: left; }
+  </style>
+</head>
+<body>
+<div class="reveal">
+  <div class="slides">
+
+    <!-- SLIDE 1: CAPA -->
+    <section class="capa">
+      <p class="tag-disciplina">🏫 EEEP Adolfo Ferreira de Sousa · 1º Ano Informática</p>
+      <h1>🐙 Do Plano de Carreira ao Portfólio no GitHub</h1>
+      <p>Fechamento da Nota Parcial + Projeto da Nota Bimestral</p>
+      <p style="font-size: 0.85em; opacity: 0.8;">Prof. Olegário Neto · Planejamento de Carreira</p>
+      <aside class="notes">
+        <h3>Conteúdo de Apoio para Explicação:</h3>
+        <p><strong>Teoria/Explicação:</strong> Esta aula fecha a 1ª metade avaliativa do 4º Bimestre (o Plano de Carreira em TI valendo a Nota Parcial) e dá a largada oficial para a Nota Bimestral de dezembro, que será 100% prática: construir o primeiro Portfólio Profissional de cada aluno dentro do GitHub.</p>
+        <p><strong>Dinâmica de Sala:</strong> Perguntar logo de cara: "Dos 40 alunos da sala, quantos já têm conta criada no GitHub hoje?" (Mostrar que nos planos enviados só 6 tinham — e hoje todos sairão com a sua!).</p>
+      </aside>
+    </section>
+
+    <!-- SLIDE 2: ROTEIRO DE HOJE -->
+    <section>
+      <h2>📋 Missão Dupla de Hoje</h2>
+      <div class="grid-2col">
+        <div class="card" style="border-left-color: #f4a261;">
+          <h3>1️⃣ Parte 1 (40 min) — Nota Parcial</h3>
+          <ul>
+            <li><strong>Quem ainda não enviou:</strong> preencher todas as 9 seções e enviar no servidor da sala (<code>:8000</code>).</li>
+            <li><strong>Quem já enviou em 11/11:</strong> corrigir pendências + colocar link do GitHub e reenviar versão final!</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>2️⃣ Parte 2 (45 min) — Nota Bimestral</h3>
+          <ul>
+            <li>Criar conta profissional no <strong>GitHub</strong></li>
+            <li>Ativar o <code>README.md</code> especial de capa</li>
+            <li>Entender os 4 critérios que valem os <strong>10,0 pts da Bimestral</strong>!</li>
+          </ul>
+        </div>
+      </div>
+      <aside class="notes">
+        <h3>Conteúdo de Apoio para Explicação:</h3>
+        <p><strong>Teoria/Explicação:</strong> Explicar que ninguém fica parado na aula de hoje: quem já adiantou na aula passada usa os primeiros minutos para blindar sua nota 10 na Parcial e já sai na frente montando o projeto da Bimestral.</p>
+        <p><strong>Dinâmica de Sala:</strong> Escrever no quadro o IP:8000 do servidor local de entregas para acesso imediato.</p>
+      </aside>
+    </section>
+
+    <!-- SLIDE 3: DEVOLUTIVA E AJUSTES DA PARCIAL -->
+    <section>
+      <h2>🔍 Raio-X das Entregas: Correções Obrigatórias</h2>
+      <div style="display: grid; grid-template-columns: 1fr; gap: 0.55em; text-align: left;">
+        <div class="card-warn" style="padding: 0.55em 0.9em;">
+          <h3 style="margin: 0 0 0.15em 0; color: #f4a261; font-size: 1.2rem;">1. 🪜 Seção 8 (Linha do Tempo 2026–2032+) Vazia ou Ausente</h3>
+          <p style="margin: 0; font-size: 0.84em;">Preencher a Linha do Tempo completa: <span class="destaque">Sara Alícia, Murilo Gabriel e Pedro Lucas Ferreira Maia</span>. <span style="opacity:0.85;">(Os demais que mantiveram os traços <code>___</code> junto ao texto já estão com a Seção 8 preenchida!)</span></p>
+        </div>
+        <div class="card-warn" style="padding: 0.55em 0.9em;">
+          <h3 style="margin: 0 0 0.15em 0; color: #f4a261; font-size: 1.2rem;">2. 🎓 Seção 4 (Ensino Superior — MEC) &amp; Foco em TI</h3>
+          <p style="margin: 0; font-size: 0.84em;"><span class="destaque">Pedro Felipe</span> (Apple) e <span class="destaque">Pedro Henrique</span> (Alura): colocar IES real (<em>UFC, UNILAB, IFCE, Unifor, Estácio</em>). · <span class="destaque">Sara Alícia</span>: completar vaga, IES e LinkedIn. · <span class="destaque">Erick Levy</span>: conectar <em>Direito</em> a TI (Direito Digital/LGPD) ou ajustar vaga.</p>
+        </div>
+        <div class="card" style="padding: 0.55em 0.9em; border-left-color: #90e0ef;">
+          <h3 style="margin: 0 0 0.15em 0; color: #90e0ef; font-size: 1.2rem;">3. 🐙 Seção 9 (Link Real do GitHub)</h3>
+          <p style="margin: 0; font-size: 0.84em;">Criar conta em <code>github.com</code> e colar o link na Seção 9 antes de reenviar! <span style="opacity:0.85;">(Já com link <code>github.com/</code> validado: <em>Caio Lucas, Antônio Gabriel, Erick Levy, Lucas Eduardo, João Gabriel, Marcos Paulo, Pedro Daniel, Maycon William e Pedro Lucas</em>.)</span></p>
+        </div>
+      </div>
+      <p style="margin-top: 0.55em; font-size: 0.92em; background: rgba(42,157,143,0.22); padding: 0.35em 0.8em; border-radius: 8px; border: 1px solid #2a9d8f;">
+        📤 <strong>Envio / Reenvio da Versão Final (Nota Parcial):</strong> <code style="color:#e9c46a; font-size:1.1em;">http://20.20.7.53:8000</code>
+      </p>
+      <aside class="notes">
+        <h3>Lista Nominal para Acompanhamento nas Bancadas:</h3>
+        <p><strong>Seção 8 com linhas em branco (9 alunos):</strong> Maiara, Maria Beatriz, Otávio, Sara Alícia, Samuel, Ana Kézia, Maria Fernanda, Luciano e Gustavo.</p>
+        <p><strong>Seção 4 / Vaga:</strong> Pedro Felipe (Apple), Pedro Henrique (Alura), Sara Alícia (ficha incompleta) e Erick Levy (Direito).</p>
+        <p><strong>Seção 9 (GitHub):</strong> 16 dos 22 que enviaram ainda estão sem link do GitHub (apenas Aldemir, Lucas Eduardo, Késsia, Marcos Paulo, Pedro Daniel e Samuel preencheram).</p>
+      </aside>
+    </section>
+
+    <!-- SLIDE 4: POR QUE GITHUB -->
+    <section>
+      <h2>🐙 LinkedIn vs. GitHub: Qual a Diferença?</h2>
+      <div class="grid-2col">
+        <div class="card" style="border-left-color: #90e0ef;">
+          <h3>💼 LinkedIn</h3>
+          <p>É o seu <strong>currículo social</strong>: conta onde você estuda, seus certificados e com quem você se conecta.</p>
+          <p class="azul">👉 Mostra o que você <em>diz</em> que sabe.</p>
+        </div>
+        <div class="card">
+          <h3>🐙 GitHub</h3>
+          <p>É o seu <strong>portfólio técnico vivo</strong>: guarda seus códigos, anotações em Markdown, histórico de evolução e projetos reais.</p>
+          <p class="verde">👉 <em>Prova</em> o que você construiu!</p>
+        </div>
+      </div>
+      <aside class="notes">
+        <h3>Conteúdo de Apoio para Explicação:</h3>
+        <p><strong>Teoria/Explicação:</strong> Em seleções de estágio (inclusive no 3º ano da EEEP!) e vagas júnior, o recrutador técnico abre o link do GitHub antes mesmo de terminar de ler o currículo. Um aluno que começa a alimentar seu GitHub no 1º ano chega ao 3º ano com 2 anos de histórico real ("quadradinhos verdes" de contribuições).</p>
+        <p><strong>Dinâmica de Sala:</strong> Mostrar rapidamente na tela um perfil real no GitHub com repositórios fixados e gráfico de contribuições.</p>
+      </aside>
+    </section>
+
+    <!-- SLIDE 5: PERFIL PROFISSIONAL -->
+    <section>
+      <h2>👤 Passo 1: Conta com Postura Profissional</h2>
+      <ul>
+        <li>🏷️ <strong>Username limpo:</strong> prefira <code>nome-sobrenome</code> ou <code>nome-dev</code> <span style="opacity:0.7;">(evite nicks de jogos difíceis de ler)</span></li>
+        <li>📸 <strong>Foto nítida</strong> + <strong>Nome Completo</strong></li>
+        <li>📝 <strong>Bio técnica direta:</strong><br>
+          <code>Estudante do 1º Ano de Informática na EEEP-AFS | Foco em [Sua Área]</code></li>
+        <li>📍 <strong>Localização:</strong> <code>Redenção - CE</code> + 🔗 <strong>Link do LinkedIn</strong> conectado!</li>
+      </ul>
+      <aside class="notes">
+        <h3>Conteúdo de Apoio para Explicação:</h3>
+        <p><strong>Teoria/Explicação:</strong> O username vira a URL oficial do profissional (`github.com/fulano`). Ensinar que vale escolher algo sóbrio que caiba no cabeçalho do currículo até a faculdade.</p>
+        <p><strong>Dinâmica de Sala:</strong> Lembrar de anotar o e-mail e a senha escolhidos (ou salvar no gerenciador pessoal) para não perder acesso na semana seguinte.</p>
+      </aside>
+    </section>
+
+    <!-- SLIDE 6: REPOSITORIO SECRETO DE CAPA -->
+    <section>
+      <h2>✨ Passo 2: O "Segredo" do <code>README</code> de Capa</h2>
+      <p>Crie um repositório público com o <span class="destaque">MESMO nome do seu usuário</span>:</p>
+      <pre><code>📦 Novo Repositório:  caiosilva / caiosilva
+☑️ Public     ☑️ Add a README file</code></pre>
+      <p>Tudo que você escrever em <strong>Markdown</strong> nesse <code>README.md</code> vira o <span class="verde">painel principal do seu perfil</span>!</p>
+      <ul>
+        <li>Quem sou eu + Curso na EEEP-AFS</li>
+        <li>O que estou estudando no 1º Ano</li>
+        <li>Meus objetivos do Plano de Carreira + Link do LinkedIn</li>
+      </ul>
+      <aside class="notes">
+        <h3>Conteúdo de Apoio para Explicação:</h3>
+        <p><strong>Teoria/Explicação:</strong> Conectar com o que eles já sabem: o formato `.md` (Markdown) que eles usaram para preencher o Plano de Carreira é exatamente a linguagem oficial de documentação do GitHub! Ou seja, eles já sabem usar `#` para títulos, `-` para listas e `**` para negrito.</p>
+        <p><strong>Dinâmica de Sala:</strong> Fazer uma demonstração rápida clicando em `+ -> New repository` mostrando a mensagem do gatinho ("You found a secret!").</p>
+      </aside>
+    </section>
+
+    <!-- SLIDE 7: ESCOPO DA NOTA BIMESTRAL -->
+    <section>
+      <h2>🏆 O Que Vale os 10,0 Pontos da Bimestral?</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Entrega no seu <code>github.com/seu-usuario</code></th>
+            <th>Critério</th>
+            <th>Pontos</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Perfil Profissional</strong></td>
+            <td>Username limpo, foto, Nome, Bio técnica, Cidade e LinkedIn</td>
+            <td class="destaque">2,0 pts</td>
+          </tr>
+          <tr>
+            <td><strong>2. <code>README</code> de Capa</strong></td>
+            <td>Repo especial <code>usuario/usuario</code> formatado em Markdown</td>
+            <td class="destaque">3,0 pts</td>
+          </tr>
+          <tr>
+            <td><strong>3. Repo <code>portfolio-1ano-ti</code></strong></td>
+            <td>Fixado (<em>Pin</em>) com <code>README</code> + Plano de Carreira + 1 código/material do 1º ano (3+ <em>commits</em> claros)</td>
+            <td class="destaque">3,0 pts</td>
+          </tr>
+          <tr>
+            <td><strong>4. Commit Ao Vivo</strong></td>
+            <td>Fazer 1 atualização + <em>commit</em> na frente do professor em dezembro</td>
+            <td class="verde">2,0 pts</td>
+          </tr>
+        </tbody>
+      </table>
+      <aside class="notes">
+        <h3>Conteúdo de Apoio para Explicação:</h3>
+        <p><strong>Teoria/Explicação:</strong> Deixar as regras da Nota Bimestral 100% transparentes desde hoje. Não haverá prova escrita em papel: a nota virá do portfólio real no ar e da autonomia do aluno fazendo 1 commit rápido ao vivo na bancada em dezembro.</p>
+        <p><strong>Dinâmica de Sala:</strong> Apontar que o guia completo (`pc-guia-aula-03-portfolio-github.md`) já traz um modelo de README pronto para inspirar a estrutura.</p>
+      </aside>
+    </section>
+
+    <!-- SLIDE 8: MAO NA MASSA AGORA -->
+    <section>
+      <h2>🚀 Mão na Massa no Laboratório!</h2>
+      <ol>
+        <li>Crie sua conta em <strong><code>github.com</code></strong> e configure Foto + Bio + LinkedIn.</li>
+        <li>Copie seu link <code>https://github.com/seu-usuario</code> para a <strong>Seção 9</strong> do seu Plano de Carreira.</li>
+        <li>Confira se as <strong>9 seções</strong> estão completas (sem linhas <code>_____</code> vazias!) e envie no servidor <strong><code>:8000</code></strong> (<span class="destaque">Nota Parcial concluída!</span>).</li>
+        <li>Já inicie hoje seu repositório especial de capa <code>usuario/usuario</code> usando o <strong>Guia Prático</strong>!</li>
+      </ol>
+      <aside class="notes">
+        <h3>Conteúdo de Apoio para Explicação:</h3>
+        <p><strong>Teoria/Explicação:</strong> Repare na ordem inteligente dos passos acima: criar a conta do GitHub primeiro permite que até os ~20 alunos que ainda vão enviar o Plano hoje já enviem com a Seção 9 valendo 100%!</p>
+        <p><strong>Dinâmica de Sala:</strong> Deixar este slide fixo na tela durante a prática e acompanhar no painel `/status` do servidor `:8000` os envios subindo até fechar toda a turma.</p>
+      </aside>
+    </section>
+
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.js"></script>
+<script>
+  Reveal.initialize({
+    hash: true,
+    slideNumber: 'c/t',
+    margin: 0.12,
+    width: 1200,
+    height: 800
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Diagnóstico Interno de Hardware, POST e Perícia Técnica — AMC | EEEP-AFS</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reset.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/theme/dracula.min.css">
+  <style>
+    .reveal, .reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif !important;
+      text-transform: none !important;
+      letter-spacing: normal !important;
+    }
+    .reveal { font-size: 1.75rem; }
+    .reveal h1, .reveal h2, .reveal h3 { color: #f1fa8c; font-weight: 700 !important; }
+    .reveal p, .reveal li { line-height: 1.45; font-size: 1.38rem; }
+    .verde { color: #50fa7b; font-weight: bold; }
+    .amarelo { color: #f1fa8c; font-weight: bold; }
+    .vermelho { color: #ff5555; font-weight: bold; }
+    .azul { color: #8be9fd; font-weight: bold; }
+    .laranja { color: #ffb86c; font-weight: bold; }
+    .card-box {
+      background: rgba(255, 255, 255, 0.07);
+      border-left: 6px solid #50fa7b;
+      padding: 15px 22px;
+      border-radius: 10px;
+      margin: 12px 0;
+      text-align: left;
+    }
+    .card-alerta {
+      background: rgba(255, 85, 85, 0.17);
+      border-left: 6px solid #ff5555;
+      padding: 15px 22px;
+      border-radius: 10px;
+      margin: 12px 0;
+      text-align: left;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      text-align: left;
+    }
+    .tag-aula {
+      display: inline-block;
+      background: #bd93f9;
+      color: #282a36;
+      padding: 4px 14px;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+    .reveal pre { font-size: 1.1rem; width: 100%; padding: 14px; }
+  </style>
+</head>
+<body>
+<div class="reveal">
+  <div class="slides">
+
+    <!-- SLIDE 1: CAPA -->
+    <section style="text-align: center;">
+      <span class="tag-aula">EEEP-AFS · 1º Ano Informática · Arquitetura e Manutenção</span>
+      <h1 style="font-size: 2.45rem; margin-top: 10px;">Diagnóstico Interno e POST</h1>
+      <h2 style="font-size: 1.8rem; color: #50fa7b;">Como Ler os Sinais Vitais do PC Sem Chutar Peças</h2>
+      <p style="margin-top: 22px; font-size: 1.3rem;">Prof. Olegário Neto · Aula 07</p>
+      <div class="card-box" style="display: inline-block; margin-top: 12px; border-left-color: #8be9fd;">
+        🩺 <strong>Preparação Direta:</strong> Circuito Prático de Perícia em Bancada (Próxima Semana)
+      </div>
+      <aside class="notes">
+        <h3>Conteúdo de Apoio para Explicação:</h3>
+        <p><strong>Teoria/Explicação:</strong> Toda a turma já concluiu o marco prático de desmontar o computador inteiro, remover placa-mãe, limpar RAM, trocar pasta térmica, testar fonte e bateria CR2032 e religar a máquina. Agora entramos na etapa clínica da disciplina: quando uma máquina NÃO liga de primeira ou apresenta erro, como descobrir a causa exata em 2 minutos sem sair trocando tudo no chute?</p>
+        <p><strong>Dinâmica de Sala:</strong> Pergunta inicial rápida: "Se o cooler gira, mas não dá vídeo no monitor, quais duas peças internas vocês olham primeiro?"</p>
+      </aside>
+    </section>
+
+    <!-- SLIDE 2: GANCHO E METODO -->
+    <section>
+      <h2>🔍 Chutar Peça vs. Raciocínio de Perito</h2>
+      <div class="grid-2">
+        <div class="card-alerta">
+          <h3 style="font-size: 1.4rem; color: #ff5555;">❌ O "Trocador de Peças"</h3>
+          <ul>
+            <li>Abre o PC sem ouvir o sintoma</li>
+            <li>Formata o disco quando era só cabo solto</li>
+            <li>Compra memória nova quando era só mau contato</li>
+          </ul>
+        </div>
+        <div class="card-box">
+          <h3 style="font-size: 1.4rem; color: #50fa7b;">✅ O Método Pericial (4 Passos)</h3>
+          <ol>
+            <li><strong>Sintoma:</strong> o que ligou, apitou ou apareceu?</li>
+            <li><strong>Hipótese:</strong> em qual etapa do POST travou?</li>
+            <li><strong>Evidência:</strong> conferir visualmente / medir</li>
+            <li><strong>Ação:</strong> intervir apenas na causa raiz</li>
+          </ol>
+        </div>
+      </div>
+      <aside class="notes">
+        <h3>Conteúdo de Apoio para Explicação:</h3>
+        <p><strong>Teoria/Explicação:</strong> Comparar a manutenção de hardware com a medicina diagnóstica. Nenhum médico opera o paciente antes de checar sinais vitais. No computador, a própria placa-mãe faz um check-up automático toda vez que você aperta o botão Power e te conta exatamente onde parou através de ventoinhas, LEDs, bipes sonoros e mensagens na tela.</p>
+        <p><strong>Dinâmica de Sala:</strong> Lembrar da Aula 03 (onde era proibido abrir o gabinete para checar tomada e cabo HDMI primeiro) e mostrar que hoje abrimos o gabinete com método.</p>
+      </aside>
+    </section>
+
+    <!-- SLIDE 3: LINHA DO TEMPO DO POST -->
+    <section>
+      <h2>⏱️ Os Primeiros 5 Segundos: O Fluxo do POST</h2>
+      <p><strong>POST</strong> (<em>Power-On Self-Test</em>): autoteste gravado na BIOS/UEFI ao apertar <code>Power</code>:</p>
+      <pre><code class="language-text">🔌 [1. FONTE ATX] ──► 🧠 [2. CPU / 12V] ──► 📏 [3. RAM] ──► 🖥️ [4. VÍDEO] ──► 💾 [5. BOOT / DISCO]
+    Sinal PWR_OK          Acorda VRM         Bipes se       Logo da         Procura Windows/Linux
+    (Cooler gira?)        do processador     falhar!        BIOS + F1       no SSD ou Rede (PXE)</code></pre>
+      <div class="card-box" style="border-left-color: #8be9fd;">
+        💡 <strong>Regra de Ouro:</strong> O ponto onde a máquina para te diz <strong>até onde funcionou</strong> e <strong>qual é o próximo elo quebrado</strong>!
+      </div>
+      <aside class="notes">
+        <h3>Conteúdo de Apoio para Explicação:</h3>
+        <p><strong>Teoria/Explicação:</strong> Explicar cada degrau dessa escada: (1) Se nem cooler gira, morreu no degrau 1 (energia/botão Power); (2) Se cooler gira mas não bipa nem dá teclado/vídeo, parou no degrau 2 (alimentação 12V da CPU ou placa-mãe); (3) Se bipa repetido sem vídeo, parou no degrau 3 (RAM); (4) Se mostra logo da placa-mãe e pede F1 (CPU Fan / CMOS), chegou ao degrau 4; (5) Se pede "Boot Device", o hardware básico passou 100% e parou no degrau 5 (armazenamento ou sistema operacional)!</p>
+        <p><strong>Dinâmica de Sala:</strong> Pedir para a turma reparar como só essa linha já elimina 80% dos chutes errados.</p>
+      </aside>
+    </section>
+
+    <!-- SLIDE 4: ENERGIA INTERNA -->
+    <section>
+      <h2>⚡ Subsistema 1: Energia e Partida</h2>
+      <div class="grid-2">
+        <div class="card-box" style="border-left-color: #ff5555;">
+          <h3 style="font-size: 1.38rem; color: #ff5555;">Sintoma A: 100% Morto</h3>
+          <ul>
+            <li>Nenhum LED, nenhum giro de ventoinha</li>
+            <li><strong>Suspeitos internos:</strong> conector <code>ATX 24 pinos</code> frouxo, fonte sem tensão ou cabo <code>PWR_SW</code> ligado no pino errado do <code>F_PANEL</code>!</li>
+          </ul>
+        </div>
+        <div class="card-box" style="border-left-color: #ffb86c;">
+          <h3 style="font-size: 1.38rem; color: #ffb86c;">Sintoma B: Cooler Gira, CPU Morta</h3>
+          <ul>
+            <li>Coolers rodam, mas <strong>zero bipe, zero vídeo e NumLock apagado</strong></li>
+            <li><strong>Clássico de bancada:</strong> esqueceram o cabo <span class="amarelo">ATX 12V (4 ou 8 pinos)</span> perto do processador!</li>
+          </ul>
+        </div>
+      </div>
+      <aside class="notes">
+        <h3>Conteúdo de Apoio para Explicação:</h3>
+        <p><strong>Teoria/Explicação:</strong> Esse é o erro campeão quando o aluno remonta a placa-mãe: conecta o chicote principal de 24 pinos (que alimenta chipset e ventoinhas de 12V/5V), mas esquece o conector quadrado de 4/8 pinos (fios amarelos e pretos) lá no canto superior junto ao cooler. Sem ele, as ventoinhas giram enganando o técnico, mas o processador está totalmente desligado.</p>
+        <p><strong>Dinâmica de Sala:</strong> Perguntar quem na turma quase esqueceu ou viu alguém esquecer o conector de 4 pinos ou inverter o <code>PWR_SW</code> durante a montagem.</p>
+      </aside>
+    </section>
+
+    <!-- SLIDE 5: MEMORIA RAM E VIDEO -->
+    <section>
+      <h2>📏 Subsistema 2: Memória RAM e Bipes</h2>
+      <ul>
+        <li>🔊 <strong>Sintoma Clássico:</strong> Cooler gira normal + Tela preta + <strong>Bipes repetidos</strong> (ex.: 3 bipes curtos ou bipes longos contínuos)</li>
+        <li>🔎 <strong>O que procurar na inspeção visual:</strong>
+          <ul>
+            <li>Uma das <strong>travas laterais aberta</strong> (faltou o duplo clique!)</li>
+            <li>Contatos dourados aparentes ou oxidados</li>
+            <li>Pente encaixado torto ou poeira dentro do slot <code>DIMM</code></li>
+          </ul>
+        </li>
+        <li>🛠️ <strong>Correção:</strong> Desenergizar total → Borracha branca + pincel → Encaixar em 90° até travar os dois lados.</li>
+      </ul>
+      <aside class="notes">
+        <h3>Conteúdo de Apoio para Explicação:</h3>
+        <p><strong>Teoria/Explicação:</strong> Sem memória RAM funcional, o processador não tem onde carregar nem o buffer de vídeo inicial do Setup UEFI — por isso a tela não acende e a placa-mãe usa o alto-falante interno (buzzer/speaker) ou LED de diagnóstico <code>DRAM</code> para pedir socorro.</p>
+        <p><strong>Dinâmica de Sala:</strong> Reforçar que NUNCA se tira ou aperta pente de RAM com o cabo de força na tomada (a linha 5VSB continua energizando parte da placa).</p>
+      </aside>
+    </section>
+
+    <!-- SLIDE 6: TERMICO E CMOS -->
+    <section>
+      <h2>🌡️🔋 Subsistema 3: Térmico vs. Bateria CMOS</h2>
+      <div class="grid-2">
+        <div class="card-alerta">
+          <h3 style="font-size: 1.38rem; color: #ff5555;">🌡️ Falha Térmica / Cooler</h3>
+          <ul>
+            <li>Tela avisa: <code>CPU Fan Error! Press F1</code> → cabo <code>CPU_FAN</code> solto ou ligado em <code>SYS_FAN</code></li>
+            <li>PC liga e <strong>desliga sozinho após 2–5 min</strong> → cooler frouxo ou sem pasta térmica!</li>
+          </ul>
+        </div>
+        <div class="card-box" style="border-left-color: #8be9fd;">
+          <h3 style="font-size: 1.38rem; color: #8be9fd;">🔋 Falha de CMOS (<code>CR2032</code>)</h3>
+          <ul>
+            <li>Ao tirar da tomada: <code>CMOS Checksum Error / Press F1</code> e data volta para <code>01/01/2009</code></li>
+            <li><strong>Diagnóstico no multímetro:</strong> bateria de <code>3,0 V</code> caiu abaixo de <span class="vermelho">~2,5 V</span>!</li>
+          </ul>
+        </div>
+      </div>
+      <aside class="notes">
+        <h3>Conteúdo de Apoio para Explicação:</h3>
+        <p><strong>Teoria/Explicação:</strong> Conectar diretamente com a teoria da Aula 05: o chip da BIOS/UEFI é não-volátil (o programa da BIOS não apaga), mas as configurações salvas pelo usuário e o relógio de tempo real (RTC) dependem da alimentação de 3V da moeda CR2032 quando o PC sai da tomada.</p>
+        <p><strong>Dinâmica de Sala:</strong> Perguntar: "Por que o erro da bateria CR2032 às vezes não aparece se ninguém desligar o estabilizador/filtro de linha?" (Porque a fonte em standby 5VSB mantém o circuito alimentado enquanto está na tomada!).</p>
+      </aside>
+    </section>
+
+    <!-- SLIDE 7: ARMAZENAMENTO VS SISTEMA -->
+    <section>
+      <h2>💾 Subsistema 4: <code>No Bootable Device</code></h2>
+      <p>O PC deu 1 bipe curto (POST OK!), mas parou em: <span class="vermelho">Reboot and Select proper Boot device</span></p>
+      <div class="grid-2">
+        <div class="card-box" style="border-left-color: #ffb86c;">
+          <h3 style="font-size: 1.35rem; color: #ffb86c;">Caso 1: Na BIOS diz <code>[Not Present]</code></h3>
+          <ul>
+            <li>A placa-mãe <strong>não enxerga o SSD/HD</strong>!</li>
+            <li><strong>Causa física:</strong> cabo de dados <code>SATA</code> solto, cabo de energia SATA desconectado ou SSD queimado.</li>
+            <li><em>Adianta tentar formatar?</em> <strong>Não!</strong></li>
+          </ul>
+        </div>
+        <div class="card-box">
+          <h3 style="font-size: 1.35rem; color: #50fa7b;">Caso 2: Na BIOS aparece <code>[SSD 240GB]</code></h3>
+          <ul>
+            <li>O hardware e os cabos estão <strong>100% bons</strong>!</li>
+            <li><strong>Causa lógica:</strong> ordem de Boot errada, SSD virgem sem Sistema Operacional ou Windows corrompido.</li>
+            <li>👉 <strong>Hora de instalar/clonar o Sistema!</strong></li>
+          </ul>
+        </div>
+      </div>
+      <aside class="notes">
+        <h3>Conteúdo de Apoio para Explicação:</h3>
+        <p><strong>Teoria/Explicação:</strong> Este é o divisor de águas entre Manutenção de Hardware e Instalação de Sistemas. Ensinar o pulo do gato profissional: deu "No Bootable Device"? Aperte Del/F2 e olhe na BIOS se o modelo do SSD aparece listado. Não apareceu = problema físico (cabo/disco). Apareceu = problema lógico (boot/formatação).</p>
+        <p><strong>Dinâmica de Sala:</strong> Mostrar como 10 segundos na BIOS evitam perder horas tentando dar boot num pendrive que não vai achar disco nenhum.</p>
+      </aside>
+    </section>
+
+    <!-- SLIDE 8: PONTE PARA FORMATACAO E FOG -->
+    <section>
+      <h2>🌐 Hardware Pronto! Como Instalar o Sistema?</h2>
+      <div class="grid-2">
+        <div class="card-box" style="border-left-color: #8be9fd;">
+          <h3 style="font-size: 1.4rem; color: #8be9fd;">🏠 1 Computador (Casa/Cliente)</h3>
+          <ul>
+            <li><strong>Pendrive Bootável</strong> (Ventoy / Rufus)</li>
+            <li>Particionamento <code>UEFI + GPT</code></li>
+            <li>Instala Windows → Drivers → Programas um por um (~1h30)</li>
+          </ul>
+        </div>
+        <div class="card-box">
+          <h3 style="font-size: 1.4rem; color: #50fa7b;">🏢 24 Computadores (Lab / Empresa)</h3>
+          <ul>
+            <li><strong>Boot pela Placa de Rede (<code>PXE / F12</code>)</strong></li>
+            <li>Servidor <strong>FOG Project</strong> envia a <em>Imagem Gold</em> pronta pelo cabo Gigabit!</li>
+            <li>Windows 11 + Drivers + Apps gravados em <strong>~18 min em lote</strong>!</li>
+          </ul>
+        </div>
+      </div>
+      <aside class="notes">
+        <h3>Conteúdo de Apoio para Explicação:</h3>
+        <p><strong>Teoria/Explicação:</strong> Dar o spoiler motivador do fechamento do semestre: depois da nossa avaliação de diagnóstico, nós vamos aprender na prática como funciona o deploy corporativo via rede (PXE + FOG) terminando de provisionar juntos as máquinas do laboratório!</p>
+        <p><strong>Dinâmica de Sala:</strong> Fazer a conta rápida com eles: 24 PCs × 1h30 no pendrive = 36 horas de trabalho repetitivo vs. ondas de ~18 minutos pela rede Gigabit.</p>
+      </aside>
+    </section>
+
+    <!-- SLIDE 9: ATIVIDADE DE HOJE + PREVIEW OSCE -->
+    <section>
+      <h2>🩺 Missão de Hoje (40 min): Plantão de Perícia</h2>
+      <div class="card-box">
+        📖 Abram o roteiro <strong><code>amc-atividade-aula-07-prontuarios.md</code></strong>:<br>
+        Em dupla, resolvam no caderno os <strong>6 Prontuários Clínicos</strong> + <strong>2 Questões de Boot/PXE</strong> anotando:
+        <ol>
+          <li><span class="amarelo">Suspeito Principal</span> (qual peça ou cabo falhou?)</li>
+          <li><span class="azul">Como Confirmar</span> (visualmente, na BIOS ou no multímetro)</li>
+          <li><span class="verde">Ação Corretiva</span> (passo a passo seguro)</li>
+        </ol>
+      </div>
+      <div class="card-alerta">
+        🎯 <strong>Atenção para a Próxima Semana (Prova Parcial!):</strong><br>
+        Faremos o <strong>Circuito Prático em Bancada</strong>: 6 PCs reais com defeitos plantados, <strong>3 min por estação</strong> no modo <em>"Mãos Para Trás"</em> preenchendo sua Ficha de Perícia!
+      </div>
+      <aside class="notes">
+        <h3>Conteúdo de Apoio para Explicação:</h3>
+        <p><strong>Teoria/Explicação:</strong> Deixar este slide projetado durante os 40 minutos de resolução em dupla. Circular pela sala provocando o raciocínio investigativo sem entregar a resposta pronta ("Por que no Caso 3 o cooler girou se o processador não ligou?").</p>
+        <p><strong>Dinâmica de Sala:</strong> Nos 15 minutos finais, sortear uma dupla para defender oralmente cada prontuário e dar o visto nos cadernos.</p>
+      </aside>
+    </section>
+
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.js"></script>
+<script>
+  Reveal.initialize({
+    hash: true,
+    slideNumber: 'c/t',
+    margin: 0.1,
+    width: 1200,
+    height: 800
+  });
+</script>
+</body>
+</html>

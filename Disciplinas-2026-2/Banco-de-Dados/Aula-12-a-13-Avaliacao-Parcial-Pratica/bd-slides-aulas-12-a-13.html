@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Avaliação Parcial Prática (Aulas 12 e 13) — Banco de Dados | EEEP-AFS</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reset.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/theme/dracula.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/monokai.min.css">
+  <style>
+    .reveal, .reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif !important;
+      text-transform: none !important;
+      letter-spacing: normal !important;
+    }
+    .reveal { font-size: 1.75rem; }
+    .reveal h1, .reveal h2, .reveal h3 { color: #f1fa8c; font-weight: 700 !important; }
+    .reveal p, .reveal li { line-height: 1.45; font-size: 1.35rem; }
+    .verde { color: #50fa7b; font-weight: bold; }
+    .amarelo { color: #f1fa8c; font-weight: bold; }
+    .vermelho { color: #ff5555; font-weight: bold; }
+    .azul { color: #8be9fd; font-weight: bold; }
+    .card-box {
+      background: rgba(255, 255, 255, 0.07);
+      border-left: 6px solid #50fa7b;
+      padding: 15px 22px;
+      border-radius: 10px;
+      margin: 12px 0;
+      text-align: left;
+    }
+    .card-alerta {
+      background: rgba(255, 85, 85, 0.16);
+      border-left: 6px solid #ff5555;
+      padding: 15px 22px;
+      border-radius: 10px;
+      margin: 12px 0;
+      text-align: left;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      text-align: left;
+    }
+    .tag-aula {
+      display: inline-block;
+      background: #bd93f9;
+      color: #282a36;
+      padding: 4px 14px;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+    .reveal pre { font-size: 1.05rem; width: 100%; }
+  </style>
+</head>
+<body>
+<div class="reveal">
+  <div class="slides">
+
+    <!-- SLIDE 1: CAPA -->
+    <section style="text-align: center;">
+      <span class="tag-aula">EEEP-AFS · 2º Ano Informática · Banco de Dados</span>
+      <h1 style="font-size: 2.5rem; margin-top: 10px;">Avaliação Parcial Prática</h1>
+      <h2 style="font-size: 1.8rem; color: #50fa7b;">Do Minimundo ao Banco Físico e Relatórios em SQL</h2>
+      <p style="margin-top: 20px; font-size: 1.3rem;">Prof. Olegário Neto · 4 Tempos (Terça e Quarta)</p>
+      <div class="card-box" style="display: inline-block; margin-top: 12px; border-left-color: #8be9fd;">
+        👥 <strong>Em Dupla</strong> · 🖥️ <strong>VS Code + MariaDB (<code>20.20.0.215:3306</code>)</strong>
+      </div>
+      <aside class="notes">
+        <h3>Conteúdo de Apoio para Explicação:</h3>
+        <p><strong>Teoria/Explicação:</strong> Apresentar a avaliação parcial prática do 4º Bimestre. O foco é consolidar todo o ciclo trabalhado até a Aula 11: ler um problema real de negócio, mapear 3 tabelas relacionais com PK e FK, implementar o banco físico no servidor central MariaDB (CT 204) e extrair indicadores gerenciais com JOINs, GROUP BY e HAVING.</p>
+        <p><strong>Dinâmica de Sala:</strong> Organizar rapidamente as duplas nas bancadas e pedir que deixem os monitores desligados ou sem abrir navegador nos primeiros 25 minutos.</p>
+      </aside>
+    </section>
+
+    <!-- SLIDE 2: COMO FUNCIONAM OS 4 TEMPOS -->
+    <section>
+      <h2>⏱️ Roteiro dos 4 Tempos (10,0 pts)</h2>
+      <div class="grid-2">
+        <div class="card-box">
+          <h3 style="font-size: 1.45rem; color: #8be9fd;">📅 Hoje (Terça — 2 Tempos)</h3>
+          <ul>
+            <li><strong>25 min (Papel, sem PC):</strong> Esboço das 3 tabelas (<code>PK</code> + seta <code>FK</code>) + Visto do Professor <span class="amarelo">(1,5 pt)</span></li>
+            <li><strong>75 min (VS Code):</strong> <code>CREATE TABLE</code> + <code>INSERT</code> + Consultas <code>Q1</code>, <code>Q2</code> e <code>Q3</code> <span class="amarelo">(4,0 pts)</span></li>
+          </ul>
+        </div>
+        <div class="card-box" style="border-left-color: #ffb86c;">
+          <h3 style="font-size: 1.45rem; color: #ffb86c;">📅 Amanhã (Quarta — 2 Tempos)</h3>
+          <ul>
+            <li><strong>40 min:</strong> Relatórios Analíticos <code>Q4</code> (<code>GROUP BY</code>) e <code>Q5</code> (<code>HAVING</code>) <span class="amarelo">(1,5 pt)</span></li>
+            <li><strong>20 min (Sem navegador!):</strong> <strong>Missão Surpresa <code>Q6</code></strong> no quadro <span class="amarelo">(1,5 pt)</span></li>
+            <li><strong>40 min:</strong> Visto + <strong>Pergunta Oral Sorteada</strong> <span class="amarelo">(1,5 pt)</span></li>
+          </ul>
+        </div>
+      </div>
+      <aside class="notes">
+        <h3>Conteúdo de Apoio para Explicação:</h3>
+        <p><strong>Teoria/Explicação:</strong> Deixar transparente como a nota é composta. Observe que 3,0 pontos dependem diretamente do domínio real da dupla na quarta-feira: a Missão Surpresa Q6 com navegadores fechados e a pergunta rápida de 30 segundos feita para um integrante escolhido pelo professor na hora do visto.</p>
+        <p><strong>Dinâmica de Sala:</strong> Avisar que não basta um aluno fazer tudo sozinho e o outro só assistir: se o integrante sorteado não souber explicar o código da dupla, a dupla perde a pontuação da defesa.</p>
+      </aside>
+    </section>
+
+    <!-- SLIDE 3: REGRAS DE OURO E ESCOPO -->
+    <section>
+      <h2>🛡️ Regras de Autoria e Escopo SQL</h2>
+      <div class="card-box">
+        ✅ <strong>Comandos Permitidos (Aulas 01 a 11):</strong><br>
+        <code>INT</code>, <code>VARCHAR</code>, <code>DECIMAL(10,2)</code>, <code>DATE</code>, <code>AUTO_INCREMENT</code>, <code>NOT NULL</code>, <code>PRIMARY KEY</code>, <code>FOREIGN KEY</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>, <code>WHERE</code>, <code>ORDER BY</code>, <code>INNER JOIN</code>, <code>LEFT JOIN</code>, <code>IS NULL</code>, <code>COUNT/SUM/AVG/MIN/MAX</code>, <code>GROUP BY</code>, <code>HAVING</code>.
+      </div>
+      <div class="card-alerta">
+        🚫 <strong>Trava de Autenticidade:</strong>
+        <ul>
+          <li>Os nomes das tabelas e colunas no SQL <strong>devem bater 100%</strong> com a folha rubricada no início!</li>
+          <li>Proibido usar recursos não vistos em aula (<code>ENUM</code>, <code>CHECK</code>, <code>VIEW</code>, <code>TRIGGER</code>, <code>WITH/CTE</code>, <code>CASCADE</code>).</li>
+          <li>Os <strong>2 primeiros cadastros de pessoas</strong> no <code>INSERT</code> devem ter o <strong>nome dos integrantes da dupla</strong>.</li>
+        </ul>
+      </div>
+      <aside class="notes">
+        <h3>Conteúdo de Apoio para Explicação:</h3>
+        <p><strong>Teoria/Explicação:</strong> Explicar por que restringimos o vocabulário SQL às estruturas estudadas até a Aula 11: quando alguém pede um banco pronto para uma IA genérica, ela costuma injetar tipos ENUM, TIMESTAMP, CHECK constraints ou ON DELETE CASCADE que não fizeram parte do nosso contrato didático. O domínio do básico bem feito vale mais do que código copiado que a dupla não compreende.</p>
+        <p><strong>Dinâmica de Sala:</strong> Confirmar se todos lembram qual banco abrir no VS Code: sempre o schema <code>alunoXX</code> do integrante de menor número na chamada.</p>
+      </aside>
+    </section>
+
+    <!-- SLIDE 4: CARDÁPIO DOS 5 CENÁRIOS -->
+    <section>
+      <h2>🍽️ Cardápio de Cenários (Alternado por Bancada)</h2>
+      <ul>
+        <li>🐾 <strong>Cenário 1 — Clínica Veterinária <em>"Patas do Maciço"</em>:</strong> Tutores + Procedimentos + Atendimentos</li>
+        <li>🔧 <strong>Cenário 2 — Oficina <em>"Torque Car"</em>:</strong> Clientes + Peças/Serviços + Ordens de Serviço</li>
+        <li>💈 <strong>Cenário 3 — Barbearia <em>"Navalha Tech"</em>:</strong> Barbeiros + Clientes + Atendimentos</li>
+        <li>🥪 <strong>Cenário 4 — Cantina <em>"Sabor AFS"</em>:</strong> Alunos/Clientes + Produtos do Cardápio + Vendas</li>
+        <li>🎮 <strong>Cenário 5 — Arena Gamer <em>"Pixel Arena"</em>:</strong> Jogos/Estações + Jogadores + Sessões Jogadas</li>
+      </ul>
+      <div class="card-box" style="border-left-color: #8be9fd;">
+        💡 <strong>Detalhe obrigatório em TODOS os cenários:</strong> cadastre pelo menos <strong>1 item/profissional novo sem nenhuma movimentação</strong> para provar funcionamento na consulta com <code>LEFT JOIN ... IS NULL</code>!
+      </div>
+      <aside class="notes">
+        <h3>Conteúdo de Apoio para Explicação:</h3>
+        <p><strong>Teoria/Explicação:</strong> Todos os 5 minimundos têm exatamente o mesmo grau de dificuldade estrutural: duas tabelas de entidades cadastrais independentes e uma terceira tabela central de movimentação/transação contendo duas chaves estrangeiras (FKs), datas, quantidades e valores financeiros.</p>
+        <p><strong>Dinâmica de Sala:</strong> Numerar rapidamente as bancadas de 1 a 5 em sequência pela sala para que nenhuma dupla sente ao lado de outra com o mesmo tema.</p>
+      </aside>
+    </section>
+
+    <!-- SLIDE 5: ETAPA 1 NO PAPEL -->
+    <section>
+      <h2>📝 Etapa 1 Agora (25 min): Planta Baixa no Papel</h2>
+      <p>Monitores desligados! Em meia folha A4, desenhem as <strong>3 tabelas</strong> do seu cenário:</p>
+      <pre><code class="language-text">📦 [ cliente ]                  📦 [ servico ]
+--------------------------      --------------------------
+🔑 id          INT [PK]         🔑 id          INT [PK]
+   nome        VARCHAR(80)         descricao   VARCHAR(80)
+   telefone    VARCHAR(20)         preco_base  DECIMAL(10,2)
+        ▲                               ▲
+        └───────────────┐ ┌─────────────┘
+               📦 [ atendimento ]
+               ----------------------------------
+               🔑 id            INT [PK]
+               🔗 cliente_id    INT [FK] -> cliente(id)
+               🔗 servico_id    INT [FK] -> servico(id)
+                  valor_cobrado DECIMAL(10,2)
+                  data_atend    DATE</code></pre>
+      <p class="verde">👉 Terminou o rascunho? Chame o professor para o visto de liberação do VS Code!</p>
+      <aside class="notes">
+        <h3>Conteúdo de Apoio para Explicação:</h3>
+        <p><strong>Teoria/Explicação:</strong> Deixar este slide projetado durante os 25 minutos iniciais como exemplo visual de notação. Note que o exemplo usa nomes genéricos; cada dupla deve adaptar os nomes das tabelas e colunas específicas exigidas no texto do seu cenário no guia da atividade.</p>
+        <p><strong>Dinâmica de Sala:</strong> Circular pelas bancadas conferindo apenas 3 pontos rápidos em 15 segundos por dupla: (1) se há 3 tabelas; (2) se as duas FKs estão na tabela de movimentação (e não invertidas nas tabelas de cadastro); (3) se há tipos monetários em DECIMAL e datas em DATE. Rubricar a folha e liberar o monitor.</p>
+      </aside>
+    </section>
+
+    <!-- SLIDE 6: CHECKLIST DAS CONSULTAS -->
+    <section>
+      <h2>💻 Checklist no Arquivo <code>avaliacao_parcial_dupla.sql</code></h2>
+      <ul>
+        <li><span class="azul">DDL + DML:</span> <code>USE alunoXX;</code> + 3 <code>CREATE TABLE</code> com <code>PK/FK</code> + <code>INSERT</code> (mín. 5 cadastros + 8 movimentações + 1 órfão)</li>
+        <li><span class="verde">Q1:</span> Filtro com <code>WHERE</code> + ordenação com <code>ORDER BY</code></li>
+        <li><span class="verde">Q2:</span> Relatório legível unindo as tabelas com <code>INNER JOIN</code> e <code>AS</code></li>
+        <li><span class="verde">Q3:</span> Encontrar o cadastro sem movimentação usando <code>LEFT JOIN</code> + <code>IS NULL</code></li>
+        <li><span class="amarelo">Q4 (Dia 2):</span> Estatísticas por grupo com <code>JOIN</code> + <code>GROUP BY</code> (<code>COUNT</code>, <code>SUM</code>, <code>AVG</code>)</li>
+        <li><span class="amarelo">Q5 (Dia 2):</span> Filtrar grupos consolidados usando <code>HAVING</code></li>
+        <li><span class="vermelho">Q6 (Dia 2 — Ao Vivo):</span> Missão Surpresa no quadro (navegadores fechados!)</li>
+      </ul>
+      <aside class="notes">
+        <h3>Conteúdo de Apoio para Explicação:</h3>
+        <p><strong>Teoria/Explicação:</strong> Deixar este slide fixo na tela durante a codificação no VS Code (tanto no restante do Dia 1 quanto no início do Dia 2) para que as duplas acompanhem o próprio progresso sem se perderem nas entregas.</p>
+        <p><strong>Dinâmica de Sala:</strong> Faltando 5 minutos para o término do Dia 1, avisar para salvarem uma cópia do arquivo <code>.sql</code> e conferirem se os <code>CREATE TABLE</code> e <code>INSERT</code> já foram executados com <code>Ctrl + Enter</code> dentro do servidor <code>20.20.0.215</code>.</p>
+      </aside>
+    </section>
+
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/plugin/highlight/highlight.min.js"></script>
+<script>
+  Reveal.initialize({
+    hash: true,
+    slideNumber: 'c/t',
+    margin: 0.1,
+    width: 1200,
+    height: 800,
+    plugins: [RevealHighlight]
+  });
+</script>
+</body>
+</html>
