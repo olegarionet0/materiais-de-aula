@@ -1,16 +1,17 @@
 # 📚 Aula 05: Prototipagem e Grids Figma
 
 > [!TIP]
-> ### 🖥️ Apresentação Interativa da Aula
-> **[▶️ Abrir: Dg Modelo Streamvibe Base](https://olegarionet0.github.io/materiais-de-aula/Disciplinas-2026-2/Design-Grafico/Aula-05-Prototipagem-e-Grids-Figma/dg-modelo-streamvibe-base.html)**
-> **[▶️ Abrir: Aula 05](https://olegarionet0.github.io/materiais-de-aula/Disciplinas-2026-2/Design-Grafico/Aula-05-Prototipagem-e-Grids-Figma/dg-slides-aula-05.html)**
+> ### 🖥️ Apresentação e Recursos Interativos da Aula
 > 
-> *(Abra no computador ou celular. Use as setas `←` `→` do teclado para avançar e a tecla `F` para tela cheia)*
+> - **[▶️ Clique Aqui para Abrir os Slides no Navegador](https://olegarionet0.github.io/materiais-de-aula/Disciplinas-2026-2/Design-Grafico/Aula-05-Prototipagem-e-Grids-Figma/dg-slides-aula-05.html)**
+> - **[🧩 Clique Aqui para Abrir o Modelo Base Interativo](https://olegarionet0.github.io/materiais-de-aula/Disciplinas-2026-2/Design-Grafico/Aula-05-Prototipagem-e-Grids-Figma/dg-modelo-streamvibe-base.html)**
+> 
+> *(Abra no computador ou celular. Nos slides, use as setas `←` `→` do teclado para avançar e a tecla `F` para tela cheia)*
 
 ---
 
 ### 📂 Materiais Disponíveis nesta Pasta:
 
 - 🛠️ **Runbook / Roteiro Prático:** [dg-runbook-aula-05.md](./dg-runbook-aula-05.md)
-- 🖥️ **Código dos Slides:** [dg-modelo-streamvibe-base.html](./dg-modelo-streamvibe-base.html)
-- 🖥️ **Código dos Slides:** [dg-slides-aula-05.html](./dg-slides-aula-05.html)
+- 🧩 **Modelo Base Interativo (Navegador):** [dg-modelo-streamvibe-base.html](https://olegarionet0.github.io/materiais-de-aula/Disciplinas-2026-2/Design-Grafico/Aula-05-Prototipagem-e-Grids-Figma/dg-modelo-streamvibe-base.html)
+- 🖥️ **Slides Interativos (Navegador):** [dg-slides-aula-05.html](https://olegarionet0.github.io/materiais-de-aula/Disciplinas-2026-2/Design-Grafico/Aula-05-Prototipagem-e-Grids-Figma/dg-slides-aula-05.html)
