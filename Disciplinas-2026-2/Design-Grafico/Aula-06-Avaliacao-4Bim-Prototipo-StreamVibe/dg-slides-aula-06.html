@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aula 06: Avaliação Prática 4º Bimestre — StreamVibe 2.0 | Design Gráfico · EEEP-AFS</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reset.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/theme/night.css">
+  <style>
+    :root {
+      --bg-dark: #090a0d;
+      --card-bg: #141824;
+      --card-border: #252b3d;
+      --red: #e50914;
+      --purple: #8b5cf6;
+      --cyan: #38bdf8;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+    }
+
+    body, .reveal-viewport {
+      background: radial-gradient(circle at top right, #181c2c 0%, var(--bg-dark) 65%) !important;
+    }
+
+    .reveal, .reveal h1, .reveal h2, .reveal h3, .reveal h4, .reveal p, .reveal li, .reveal td, .reveal th {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif !important;
+      text-transform: none !important;
+      letter-spacing: normal !important;
+    }
+
+    .reveal { font-size: 1.85rem; color: var(--text-main); }
+    .reveal h1 { font-size: 3.1rem; color: #ffffff; font-weight: 800 !important; margin-bottom: 0.35em; line-height: 1.15; }
+    .reveal h2 { font-size: 2.25rem; color: #f8fafc; font-weight: 800 !important; margin-bottom: 0.55em; border-left: 6px solid var(--red); padding-left: 16px; text-align: left; }
+    .reveal h3 { font-size: 1.45rem; color: var(--cyan); font-weight: 700 !important; margin-bottom: 0.35em; }
+    .reveal p, .reveal li { line-height: 1.45; }
+    .reveal ul { display: block; text-align: left; margin-left: 1.1em; }
+    .reveal li { margin-bottom: 0.45em; }
+
+    .tag-top {
+      display: inline-block;
+      background: rgba(229, 9, 20, 0.16);
+      border: 1px solid rgba(229, 9, 20, 0.45);
+      color: #ff6b72;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .subtitle { color: var(--text-muted); font-size: 1.35rem; margin-top: 8px; }
+    .meta-footer { margin-top: 38px; font-size: 1.1rem; color: var(--text-muted); }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      text-align: left;
+      margin-top: 14px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      text-align: left;
+      margin-top: 16px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 20px 22px;
+    }
+
+    .card-green { border-top: 4px solid var(--green); }
+    .card-purple { border-top: 4px solid var(--purple); }
+    .card-red { border-top: 4px solid var(--red); }
+    .card-cyan { border-top: 4px solid var(--cyan); }
+    .card-amber { border-top: 4px solid var(--amber); }
+
+    .card h3 { margin-top: 0; font-size: 1.35rem; }
+    .card ul { font-size: 1.25rem; margin-left: 1em; }
+    .card p { font-size: 1.25rem; margin: 6px 0; }
+
+    .pts-badge {
+      display: inline-block;
+      font-size: 0.95rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+    .pts-green { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+    .pts-purple { background: rgba(139, 92, 246, 0.22); color: #c4b5fd; }
+
+    kbd {
+      background: #1f2433;
+      border: 1px solid #3f4863;
+      border-radius: 6px;
+      padding: 2px 9px;
+      font-size: 1.1rem;
+      font-family: monospace;
+      color: #fde68a;
+    }
+
+    .flow-box {
+      background: #0e111a;
+      border: 1px solid #293047;
+      border-radius: 12px;
+      padding: 18px 22px;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 1.15rem;
+      line-height: 1.65;
+      color: #e2e8f0;
+      text-align: left;
+      white-space: pre;
+      margin-top: 14px;
+    }
+
+    .callout {
+      background: rgba(56, 189, 248, 0.1);
+      border-left: 5px solid var(--cyan);
+      padding: 14px 18px;
+      border-radius: 0 10px 10px 0;
+      text-align: left;
+      font-size: 1.25rem;
+      margin-top: 18px;
+    }
+
+    .callout-warn {
+      background: rgba(245, 158, 11, 0.12);
+      border-left-color: var(--amber);
+    }
+
+    .reveal table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 1.2rem;
+      margin-top: 10px;
+    }
+    .reveal th {
+      background: #1b2133;
+      color: #f8fafc;
+      padding: 10px 14px;
+      border-bottom: 2px solid var(--red);
+    }
+    .reveal td {
+      padding: 10px 14px;
+      border-bottom: 1px solid #242b3d;
+    }
+  </style>
+</head>
+<body>
+<div class="reveal">
+  <div class="slides">
+
+    <!-- SLIDE 1: CAPA -->
+    <section>
+      <div class="tag-top">🏫 EEEP-AFS · Design Gráfico · 2º Ano Informática</div>
+      <h1>Avaliação Prática — 4º Bimestre</h1>
+      <p class="subtitle">Protótipo Interativo <strong style="color:#e50914;">StreamVibe 2.0</strong> no Figma (Parcial + Bimestral)</p>
+      <div class="meta-footer">
+        Prof. Olegário Neto · 16/12/2026 · 8º e 9º Tempos (100 min)
+      </div>
+      <aside class="notes">
+        <h3>Conteúdo de Apoio para Explicação:</h3>
+        <p><strong>Teoria/Explicação:</strong> Esta aula fecha as duas notas do 4º bimestre (Parcial + Bimestral) em formato 100% prático no Figma, consolidando o projeto StreamVibe sem cobrar conteúdos que não puderam ser ministrados por conta do calendário (Grids 12 colunas e Variantes).</p>
+        <p><strong>Dinâmica de Sala:</strong> Tranquilize a turma logo na abertura: quem já tem as 3 telas da Aula 04 está na metade do caminho; quem perdeu o arquivo pode recuperar as 3 telas em 30 segundos usando o kit <code>dg-modelo-streamvibe-base.html</code> da Aula 05.</p>
+      </aside>
+    </section>
+
+    <!-- SLIDE 2: AGENDA DOS 100 MIN -->
+    <section>
+      <h2>⏳ Cronograma de Hoje (100 min)</h2>
+      <div class="grid-3">
+        <div class="card card-cyan">
+          <h3>1. Alinhamento + Demo</h3>
+          <p><strong style="color:#38bdf8;">00 – 12 min</strong></p>
+          <p>Regras das 2 notas e demonstração rápida de <strong>Barra Fixa</strong> e <strong>Open Overlay</strong>.</p>
+        </div>
+        <div class="card card-purple">
+          <h3>2. Produção no Figma</h3>
+          <p><strong style="color:#c4b5fd;">12 – 60 min</strong></p>
+          <p>Fechar a base da Parcial primeiro e expandir o app para 5 telas + recursos reais.</p>
+        </div>
+        <div class="card card-green">
+          <h3>3. Visto na Bancada</h3>
+          <p><strong style="color:#34d399;">60 – 100 min</strong></p>
+          <p>Demonstração individual (~1 min) no modo <strong>Play (▶)</strong> com nota fechada na hora.</p>
+        </div>
+      </div>
+      <div class="callout callout-warn">
+        <strong>Dica de ritmo:</strong> Assim que terminar, levante a mão! Os vistos começam assim que as primeiras bancadas ficarem prontas.
+      </div>
+      <aside class="notes">
+        <h3>Conteúdo de Apoio para Explicação:</h3>
+        <p><strong>Teoria/Explicação:</strong> A divisão em 12 + 48 + 40 minutos garante tempo de produção e tempo real para vistoriar cerca de 30–35 alunos sem criar fila no projetor.</p>
+        <p><strong>Dinâmica de Sala:</strong> Peça para que todos já abram o Figma durante os 5 primeiros minutos enquanto você explica as regras das duas notas.</p>
+      </aside>
+    </section>
+
+    <!-- SLIDE 3: COMO FUNCIONAM AS 2 NOTAS -->
+    <section>
+      <h2>📊 As Duas Notas do 4º Bimestre</h2>
+      <div class="grid-2">
+        <div class="card card-green">
+          <h3>🟢 Nota Parcial <span class="pts-badge pts-green">10,0 pts</span></h3>
+          <p style="color:#9ca3af; font-size:1.05rem;">Interatividade Base (conteúdo novo da Aula 05)</p>
+          <ul>
+            <li><strong>P1 (3,5):</strong> Fluxo das 3 telas (<code>Login ↔ Cadastro → Home</code> + <code>Back</code>).</li>
+            <li><strong>P2 (3,5):</strong> Carrossel com <em>Scroll Horizontal</em> funcionando.</li>
+            <li><strong>P3 (3,0):</strong> Camadas organizadas nos Frames + moldura <em>Device</em> no <code>Play</code>.</li>
+          </ul>
+        </div>
+        <div class="card card-purple">
+          <h3>🟣 Nota Bimestral <span class="pts-badge pts-purple">10,0 pts</span></h3>
+          <p style="color:#9ca3af; font-size:1.05rem;">Expansão StreamVibe 2.0 + Defesa</p>
+          <ul>
+            <li><strong>B1 (3,5):</strong> +2 telas novas (<em>Detalhes do Filme</em> + <em>Busca ou Perfil</em>).</li>
+            <li><strong>B2 (2,5):</strong> Rolagem Vertical na Home (2 carrosséis) + <em>Bottom Bar</em> fixa.</li>
+            <li><strong>B3 (2,0):</strong> 1 Pop-up / Modal com <code>Open overlay</code>.</li>
+            <li><strong>B4 (2,0):</strong> Visto na bancada + 1 pergunta de autoria.</li>
+          </ul>
+        </div>
+      </div>
+      <aside class="notes">
+        <h3>Conteúdo de Apoio para Explicação:</h3>
+        <p><strong>Teoria/Explicação:</strong> Deixe bem claro que a nota do 3º bimestre avaliou apenas o design estático das 3 telas. A Parcial de hoje avalia a camada de prototipagem ensinada na Aula 05, e a Bimestral avalia a expansão para um app de 5 telas com rolagem vertical, barra fixa e overlay.</p>
+        <p><strong>Dinâmica de Sala:</strong> Oriente estrategicamente: "Fechem primeiro P1, P2 e P3 (garante a Parcial); só depois criem as telas novas da Bimestral."</p>
+      </aside>
+    </section>
+
+    <!-- SLIDE 4: REVISÃO RÁPIDA (PARCIAL) -->
+    <section>
+      <h2>🟢 Revisão Relâmpago (Parcial)</h2>
+      <div class="grid-2">
+        <div class="card card-green">
+          <h3>🔗 Ligações e Voltar</h3>
+          <ul>
+            <li>Aba <strong>Prototype</strong>: atalho <kbd>Shift</kbd> + <kbd>E</kbd>.</li>
+            <li>Arraste a seta do <strong>botão</strong> até a borda do <strong>Frame</strong> de destino.</li>
+            <li>Seta de voltar: <code>On click</code> → <strong><code>Back</code></strong>.</li>
+            <li>Transição: <code>Dissolve</code> ou <code>Slide in</code> (300 ms).</li>
+          </ul>
+        </div>
+        <div class="card card-cyan">
+          <h3>🎞️ Carrossel Horizontal</h3>
+          <ul>
+            <li>Capas dentro de um sub-frame (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>G</kbd>).</li>
+            <li>Largura do sub-frame igual à tela (<code>390 px</code>), capas sobrando à direita.</li>
+            <li>Aba Design: marcar <strong><code>Clip content</code></strong>.</li>
+            <li>Aba Prototype: <em>Overflow</em> → <strong><code>Horizontal</code></strong>.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout">
+        <strong>Perdeu o arquivo da Aula 04?</strong> Use o kit <code>dg-modelo-streamvibe-base.html</code> na pasta da Aula 05 para colar as 3 telas prontas no Figma.
+      </div>
+      <aside class="notes">
+        <h3>Conteúdo de Apoio para Explicação:</h3>
+        <p><strong>Teoria/Explicação:</strong> Os dois erros mais frequentes na prototipagem mobile são: (1) deixar botões soltos fora do Frame (eles somem no modo Play) e (2) esquecer de marcar <code>Clip content</code> ou reduzir a largura do sub-frame do carrossel, impedindo o scroll horizontal.</p>
+        <p><strong>Dinâmica de Sala:</strong> Pergunte rápido para a turma: "Qual atalho alterna para o modo Prototype?" (Shift + E) e "Quais duas caixas ligam o scroll horizontal?" (Clip content + Overflow Horizontal).</p>
+      </aside>
+    </section>
+
+    <!-- SLIDE 5: NOVIDADE 1 — ROLAGEM VERTICAL + BOTTOM BAR FIXA -->
+    <section>
+      <h2>🟣 Novidade 1: Home Rolável + Bottom Bar Fixa</h2>
+      <div class="grid-2">
+        <div class="card card-purple">
+          <h3>1. Esticar a Home</h3>
+          <ul>
+            <li>Selecione o Frame <strong>Home</strong> (Design) e aumente a altura para ~<code>1200 px</code>.</li>
+            <li>Duplique o carrossel (<kbd>Ctrl</kbd>+<kbd>D</kbd>) para ter <strong>2 fileiras</strong> (ex.: <em>Em Alta</em> + <em>Séries</em>).</li>
+            <li>Na aba Prototype: <em>Overflow</em> da Home → <strong><code>Vertical</code></strong>.</li>
+          </ul>
+        </div>
+        <div class="card card-cyan">
+          <h3>2. Travar a Barra Inferior</h3>
+          <ul>
+            <li>Crie a <strong>Bottom Bar</strong> (<em>Início · Buscar · Perfil</em>) na parte de baixo da tela visível (~<code>Y: 770</code>).</li>
+            <li>Na aba Prototype → <em>Scroll behavior</em>:</li>
+            <li>Mude <em>Position</em> para <strong><code>Fixed (stay in place)</code></strong>.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout callout-warn">
+        <strong>Atenção:</strong> A opção <code>Fixed</code> só faz efeito visual quando a altura da Home é <strong>maior</strong> que a tela do celular (<code>844 px</code>)!
+      </div>
+      <aside class="notes">
+        <h3>Conteúdo de Apoio para Explicação:</h3>
+        <p><strong>Teoria/Explicação:</strong> Em aplicativos reais (Netflix, Spotify, Instagram), a barra de navegação inferior permanece fixa enquanto o conteúdo desliza por trás dela. No Figma, isso é feito combinando um Frame mais alto que o viewport do dispositivo com <code>Position: Fixed</code> na barra.</p>
+        <p><strong>Dinâmica de Sala:</strong> Demonstre ao vivo em 2 minutos no projetor: estique um Frame, marque <code>Overflow: Vertical</code>, coloque a barra com <code>Fixed</code> e dê Play para eles verem o efeito acontecendo.</p>
+      </aside>
+    </section>
+
+    <!-- SLIDE 6: NOVIDADE 2 — OPEN OVERLAY -->
+    <section>
+      <h2>🟣 Novidade 2: Pop-up com <code>Open overlay</code></h2>
+      <div class="grid-2">
+        <div class="card card-red">
+          <h3>1. Crie o Modal FORA das Telas</h3>
+          <ul>
+            <li>Aperte <kbd>F</kbd> no espaço cinza ao lado e crie um Frame pequeno (<code>320 × 210 px</code>).</li>
+            <li>Fundo escuro (<code>#1C1F26</code>), borda arredondada (<code>16 px</code>).</li>
+            <li>Ex.: <em>"▶ Iniciando reprodução..."</em> ou <em>"Deseja sair da conta?"</em> + botão <strong>Fechar</strong>.</li>
+          </ul>
+        </div>
+        <div class="card card-purple">
+          <h3>2. Conecte em 3 Cliques</h3>
+          <ul>
+            <li>Puxe a seta do botão <strong>Assistir</strong> (ou <strong>Sair</strong>) até o Frame do Modal.</li>
+            <li>Mude Action para <strong><code>Open overlay</code></strong> (<em>Centered</em>).</li>
+            <li>Marque <strong><code>Close when clicking outside</code></strong> + <strong><code>Add background</code></strong> (60%).</li>
+          </ul>
+        </div>
+      </div>
+      <aside class="notes">
+        <h3>Conteúdo de Apoio para Explicação:</h3>
+        <p><strong>Teoria/Explicação:</strong> Um <em>Overlay</em> é uma camada sobreposta temporária (modal, alerta, menu lateral) que não exige duplicar a tela inteira de fundo. O Figma escurece automaticamente o fundo e permite fechar clicando fora ou em um botão com ação <code>Close overlay</code>.</p>
+        <p><strong>Dinâmica de Sala:</strong> Reforce o erro mais comum: o Frame do modal NÃO pode ficar dentro da Home nem da tela Detalhes — ele precisa ficar solto no canvas ao lado das outras telas.</p>
+      </aside>
+    </section>
+
+    <!-- SLIDE 7: MAPA DAS 5 TELAS -->
+    <section>
+      <h2>🗺️ Arquitetura Final — StreamVibe 2.0</h2>
+      <div class="flow-box">📱 [1. Login] ──(Criar conta)──▶ 📱 [2. Cadastro] ──(Voltar: Back)──▶ [1. Login]
+      │                                  │
+  (Entrar)                          (Cadastrar)
+      ▼                                  ▼
+📱 [3. Home — Rolagem Vertical + 2 Carrosséis Horizontais + Bottom Bar Fixa]
+      ├── (Clique em Capa) ────────▶ 📱 [4. Detalhes do Filme] ──(▶ Assistir)──▶ 💬 [Modal: Open overlay]
+      │                                     └── (Voltar: Back) ──▶ [3. Home]
+      └── (Bottom Bar) ────────────▶ 📱 [5. Busca ou Perfil] ────(Início / Back)──▶ [3. Home]</div>
+      <aside class="notes">
+        <h3>Conteúdo de Apoio para Explicação:</h3>
+        <p><strong>Teoria/Explicação:</strong> Este fluxograma resume o mapa completo que o aluno precisa demonstrar no visto. Nenhum botão deve levar a um "beco sem saída" (toda tela secundária precisa ter retorno para a Home ou ação <code>Back</code>).</p>
+        <p><strong>Dinâmica de Sala:</strong> Deixe este slide projetado durante boa parte do tempo de produção para que a turma confira facilmente quais setas ainda faltam ligar.</p>
+      </aside>
+    </section>
+
+    <!-- SLIDE 8: VISTO NA BANCADA + PLANO B -->
+    <section>
+      <h2>✅ Visto Relâmpago na Bancada (e Plano B)</h2>
+      <div class="grid-2">
+        <div class="card card-green">
+          <h3>🖥️ Na hora do Visto (~1 min)</h3>
+          <ul>
+            <li>Deixe o modo <strong>Play (▶)</strong> já aberto na tela <strong>Login</strong>.</li>
+            <li>Mostre: <code>Login ↔ Cadastro</code> → <code>Home</code> → <strong>Scroll</strong> (H + V) → <strong>Detalhes</strong> → <strong>Overlay</strong> → <strong>Busca/Perfil</strong>.</li>
+            <li>Esteja pronto para responder <strong>1 pergunta rápida</strong> mostrando a aba <code>Prototype</code>.</li>
+          </ul>
+        </div>
+        <div class="card card-amber">
+          <h3>🎥 Plano B (Faltosos / Não concluiu)</h3>
+          <ul>
+            <li>Gravar <strong>vídeo de até 60s</strong> no celular filmando o protótipo rodando e narrando os fluxos.</li>
+            <li>Compartilhar o <strong>link do Figma</strong> (<code>Anyone with the link can view</code>).</li>
+            <li>Sem edição — foco em provar o funcionamento.</li>
+          </ul>
+        </div>
+      </div>
+      <aside class="notes">
+        <h3>Conteúdo de Apoio para Explicação:</h3>
+        <p><strong>Teoria/Explicação:</strong> O visto direto na bancada elimina filas no projetor e garante feedback imediato ao estudante. A pergunta rápida na aba Prototype confirma que o próprio aluno configurou o arquivo e entendeu os conceitos de Overflow, Fixed e Overlay.</p>
+        <p><strong>Dinâmica de Sala:</strong> Anote no quadro o prazo limite para envio do vídeo do Plano B caso algum estudante falte ou precise concluir em casa.</p>
+      </aside>
+    </section>
+
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.js"></script>
+<script>
+  Reveal.initialize({
+    hash: true,
+    slideNumber: 'c/t',
+    margin: 0.08,
+    width: 1280,
+    height: 760
+  });
+</script>
+</body>
+</html>
