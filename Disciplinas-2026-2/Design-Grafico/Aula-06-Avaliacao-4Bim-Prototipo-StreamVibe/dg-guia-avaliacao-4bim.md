@@ -31,6 +31,7 @@ status: "ativo"
 Antes de começar:
 * [ ] Abra o [Figma](https://www.figma.com/) e carregue o seu projeto do **StreamVibe** (Login, Cadastro e Home).
 * [ ] Verifique no painel esquerdo (*Layers*) se **nenhum texto, ícone ou botão está flutuando fora dos Frames**.
+* [ ] **Referência visual de todas as telas (exemplos prontos):** abra **`dg-wireframes-streamvibe-2-exemplos.html`** nesta pasta do portal para visualizar exemplos de **Login, Cadastro, Home Rolável, Detalhes, Busca, Perfil e Modal (`Open overlay`)** com botão para ligar/desligar as anotações do Figma.
 * [ ] **Perdeu seu arquivo da Aula 04?** Abra **`dg-modelo-streamvibe-base.html`** na pasta da **Aula 05** no portal de materiais, clique em *"Copiar Todas as 3 Telas"*, cole (`Ctrl + V`) no Figma, desagrupe (`Ctrl + Shift + G`) e transforme cada tela em Frame (`Ctrl + Alt + G`).
 
 ---
